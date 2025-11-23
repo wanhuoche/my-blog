@@ -1,0 +1,94 @@
+/* 导航栏全局样式：暖色调渐变背景 + 温馨质感 */
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 3rem;
+  /* 暖色调渐变：浅棕黄 → 暖米白，柔和不刺眼 */
+  background: linear-gradient(to right, #f5e0b7, #fff3d9);
+  color: #333333; /* 文字改为深灰色，保证对比度 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); /* 浅阴影，增强柔和感 */
+  z-index: 999;
+  box-sizing: border-box;
+}
+
+/* 品牌标识（KingTrain）样式：橙色加深，更搭暖背景 */
+.navbar-brand {
+  color: #ff6b00; /* 稍深的橙色，与暖背景呼应不冲突 */
+  font-size: 1.7rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+/* 品牌标识 hover 效果：橙色更亮 */
+.navbar-brand:hover {
+  color: #ff8a33;
+}
+
+/* 主导航链接容器（桌面端） */
+.navbar-links {
+  display: flex;
+  gap: 2.5rem;
+}
+
+/* 单个导航链接样式：深灰色文字，hover 橙色强调 */
+.nav-link {
+  color: #444444; /* 深灰色文字，清晰不突兀 */
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.7rem 0;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+/* 导航链接 hover 效果：橙色下划线 + 文字变色 */
+.nav-link:hover {
+  color: #ff6b00;
+  border-bottom: 2px solid #ff6b0080; /* 半透明橙色下划线 */
+}
+
+/* 汉堡按钮（移动端）：深灰色图标，呼应文字色 */
+.navbar-hamburger {
+  background: transparent;
+  border: none;
+  color: #444444;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  display: none;
+}
+
+/* 汉堡按钮 hover 效果：橙色 */
+.navbar-hamburger:hover {
+  color: #ff6b00;
+}
+
+/* 响应式适配：屏幕宽度 ≤ 768px（手机/平板） */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 1rem 1.8rem;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-hamburger {
+    display: block;
+  }
+}
+
+/* 响应式适配：屏幕宽度 ≤ 480px（小屏手机） */
+@media (max-width: 480px) {
+  .navbar-brand {
+    font-size: 1.5rem;
+  }
+
+  .navbar-hamburger {
+    font-size: 1.6rem;
+  }
+}
